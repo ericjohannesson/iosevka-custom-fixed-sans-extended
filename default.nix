@@ -4,7 +4,7 @@ let
   iosevka-custom =
     pkgs.iosevka.override {
       set = "Custom";
-      privateBuildPlan = builtins.readFile ./private-build-plans.toml;
+      privateBuildPlan = builtins.readFile ./src/private-build-plans.toml;
     };
 in
 
@@ -14,10 +14,12 @@ pkgs.stdenv.mkDerivation {
   buildInputs = [ iosevka-custom ];
   src = ./.;
   buildPhase = ''
+    make bin path="$out/share/fonts/truetype"
     ln -s ${iosevka-custom}/share share
   '';
   installPhase = ''
     mkdir -p $out
+    cp -r bin $out/
     cp -r share $out/
   '';
 }
