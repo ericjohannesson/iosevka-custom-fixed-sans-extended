@@ -14,12 +14,10 @@ pkgs.stdenv.mkDerivation {
   buildInputs = [ iosevka-custom ];
   src = ./.;
   buildPhase = ''
-    mkdir -p $out/share/fonts
-    cd $out/share/fonts
-    ln -s ${iosevka-custom}/share/fonts/truetype truetype
-    cd -
+    ln -s ${iosevka-custom}/share share
   '';
   installPhase = ''
-    echo "Not sure what to do here"
+    mkdir -p $out
+    cp -r share $out/
   '';
 }
