@@ -12,8 +12,8 @@ default:
 
 bin: src/generate-bin.sh
 	mkdir -p bin
-	bash src/generate-bin.sh ${path} > bin/show-iosevka-custom-css
-	chmod +x bin/show-iosevka-custom-css
+	bash src/generate-bin.sh ${path} > bin/iosevka-custom-css
+	chmod +x bin/iosevka-custom-css
 
 clean:
 	git clean -fdX
