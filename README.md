@@ -1,3 +1,3 @@
 # iosevka-custom-fixed-sans-extended
 
-My custom iosevka font.
+A custom iosevka font suitable for no-markup-markup documents.

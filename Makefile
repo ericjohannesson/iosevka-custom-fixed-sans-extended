@@ -10,10 +10,12 @@ MAKEFLAGS += --no-builtin-rules
 default:
 	@echo 'No default target'
 
-bin: src/generate-bin.sh
+bin: src
 	mkdir -p bin
-	bash src/generate-bin.sh ${path} > bin/iosevka-custom-css
+	bash src/make-bin-css.sh ${path} > bin/iosevka-custom-css
+	bash src/make-bin-path.sh ${path} > bin/iosevka-custom-path
 	chmod +x bin/iosevka-custom-css
+	chmod +x bin/iosevka-custom-path
 
 clean:
 	git clean -fdX
