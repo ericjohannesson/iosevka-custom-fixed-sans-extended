@@ -10,7 +10,8 @@ Once the font has compiled (which may take a while), you can find its location b
 ```
 iosevka-custom-path
 ```
-You can also print the corresponding css @font-face declarations by running
+You can also print the corresponding css @font-face rules by running
 ```
-iosevka-custom-css
+iosevka-custom-css [<font-family-value>]
 ```
+Default font-family value is `IosevkaCustom`.
